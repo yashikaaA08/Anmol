@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For Anmol 💖</title>
+ 
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: "Poppins", system-ui, sans-serif;
+    }
+ 
+    body {
+      margin: 0;
+      height: 100vh;
+      background: linear-gradient(180deg, #ff9a9e, #fad0c4);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      text-align: center;
+      padding: 20px;
+    }
+ 
+    .card {
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(10px);
+      border-radius: 20px;
+      padding: 30px 22px;
+      max-width: 360px;
+      width: 100%;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+      animation: fadeIn 1.2s ease;
+      position: relative;
+    }
+ 
+    h1 {
+      font-size: 1.9rem;
+      margin-bottom: 10px;
+    }
+ 
+    p {
+      font-size: 1rem;
+      line-height: 1.6;
+      margin-bottom: 20px;
+    }
+ 
+    .buttons {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      margin-top: 10px;
+      position: relative;
+    }
+ 
+    button {
+      border: none;
+      border-radius: 999px;
+      padding: 12px 22px;
+      font-size: 1rem;
+      color: white;
+      cursor: pointer;
+      transition: transform 0.2s ease;
+    }
+ 
+    .yes {
+      background: #ff4d6d;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+    }
+ 
+    .no {
+      background: #ff9aa2;
+      position: absolute;
+    }
+ 
+    .message {
+      margin-top: 20px;
+      animation: fadeIn 0.8s ease;
+    }
+ 
+    .hidden {
+      display: none;
+    }
+ 
+    /* Hearts */
+    .heart {
+      position: absolute;
+      bottom: -20px;
+      font-size: 20px;
+      animation: floatUp linear forwards;
+      opacity: 0.85;
+    }
+ 
+    @keyframes floatUp {
+      from {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+      }
+      to {
+        transform: translateY(-110vh) scale(1.6);
+        opacity: 0;
+      }
+    }
+ 
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
+</head>
+<body>
+ 
+  <div class="card">
+    <h1>Anmol 💘</h1>
+    <p>
+      Sooo I have a very important question for you…  
+      and I need you to answer honestly 😌
+    </p>
+ 
+    <h2>Will you be my Valentine? 💌</h2>
+ 
+    <div class="buttons">
+      <button class="yes" onclick="sayYes()">YES 💖</button>
+      <button class="no" id="noBtn">NO 😏</button>
+    </div>
+ 
+    <div id="response" class="message hidden"></div>
+  </div>
+ 
+  <script>
+    const noBtn = document.getElementById("noBtn");
+    const response = document.getElementById("response");
+ 
+    noBtn.addEventListener("mouseover", moveNo);
+    noBtn.addEventListener("click", moveNo);
+ 
+    function moveNo() {
+      const x = Math.random() * 200 - 100;
+      const y = Math.random() * 120 - 60;
+      noBtn.style.transform = `translate(${x}px, ${y}px)`;
+    }
+ 
+    function sayYes() {
+      response.classList.remove("hidden");
+      response.innerHTML = `
+        <p>
+          KNEW IT 😘💕  
+          You just made me the happiest person ever.
+        </p>
+        <p>
+          Congratulations, Anmol.  
+          You’re officially my Valentine 💖  
+          (No take-backs.)
+        </p>
+      `;
+    }
+ 
+    function createHeart() {
+      const heart = document.createElement("div");
+      heart.classList.add("heart");
+      heart.innerText = ["💖", "💗", "💘", "💕", "❤️"][Math.floor(Math.random() * 5)];
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.animationDuration = 4 + Math.random() * 3 + "s";
+      heart.style.fontSize = 16 + Math.random() * 24 + "px";
+      document.body.appendChild(heart);
+ 
+      setTimeout(() => heart.remove(), 7000);
+    }
+ 
+    setInterval(createHeart, 300);
+  </script>
+ 
+</body>
+</html>
